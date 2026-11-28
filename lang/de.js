@@ -178,8 +178,7 @@ portfolioLanguages.register("de", {
   },
   "tech": {
     "kicker": "Tech-Stack",
-    "title": "Technologien, mit denen ich Erfahrung sammeln konnte",
-    "subline": "Eine kompakte Übersicht aus Schule, Projekten, lokalen Tools und aktuellen Lernbereichen."
+    "title": "Technologien, mit denen ich Erfahrung sammeln konnte"
   },
   "portfolio": {
     "kicker": "Projekte",

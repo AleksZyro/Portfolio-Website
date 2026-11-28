@@ -178,8 +178,7 @@ portfolioLanguages.register("sr", {
   },
   "tech": {
     "kicker": "Teh stek",
-    "title": "Tehnologije sa kojima sam stekao iskustvo",
-    "subline": "Kompaktan pregled iz škole, projekata, lokalnih alata i trenutnih oblasti učenja."
+    "title": "Tehnologije sa kojima sam stekao iskustvo"
   },
   "portfolio": {
     "kicker": "Projekti",

@@ -145,6 +145,7 @@ test("contact heading has a plain colour and a readable ampersand", async ({
   await expect(page.locator("#contact-title")).toHaveText(
     "Kontakt & Rechtliches",
   );
+  await expect(page.locator("#contact .footer-heading .kicker")).toHaveCount(0);
   const style = await page
     .locator("#contact-title")
     .evaluate((e) => ({

@@ -178,8 +178,7 @@ portfolioLanguages.register("fr", {
   },
   "tech": {
     "kicker": "Stack tech",
-    "title": "Technologies avec lesquelles j’ai acquis de l’expérience",
-    "subline": "Un aperçu compact issu de l’école, des projets, des outils locaux et des apprentissages actuels."
+    "title": "Technologies avec lesquelles j’ai acquis de l’expérience"
   },
   "portfolio": {
     "kicker": "Projets",
