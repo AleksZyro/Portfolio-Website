@@ -217,6 +217,12 @@ const portfolioData = {
       url: 'https://github.com/fsspec/sshfs/pull/73'
     },
     {
+      id: 'sshfs75',
+      repo: 'fsspec/sshfs',
+      number: 75,
+      url: 'https://github.com/fsspec/sshfs/pull/75'
+    },
+    {
       id: 'archy397',
       repo: 'hslee16/Archy',
       number: 397,

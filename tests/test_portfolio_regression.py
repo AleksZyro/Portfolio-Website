@@ -143,6 +143,10 @@ def test_merged_status_is_consistent_across_languages_and_renderer() -> None:
     catalog = (ROOT / "src/portfolio-data.js").read_text(encoding="utf-8")
     oss_block = catalog.split("openSourceContributions:", 1)[1].split("\n};", 1)[0]
     contribution_ids = re.findall(r"id: '([^']+)'", oss_block)
+    assert len(contribution_ids) == 15
+    assert "id: 'sshfs75'" in oss_block
+    assert "number: 75" in oss_block
+    assert "https://github.com/fsspec/sshfs/pull/75" in oss_block
     for code, expected in EXPECTED_MERGED_LABELS.items():
         dictionary = load_language(code)
         assert dictionary["github"]["mergedLabel"] == expected

@@ -608,6 +608,15 @@ portfolioLanguages.register("sr", {
         "Filesystem"
       ]
     },
+    "sshfs75": {
+      "title": "Koristi md5sum kada uname ne uspe",
+      "summary": "Dodaje rezervnu upotrebu md5sum komande kada uname ne može da se pokrene na udaljenom sistemu.",
+      "tags": [
+        "Python",
+        "Filesystem",
+        "Tests"
+      ]
+    },
     "vaultCleaner75": {
       "title": "Poboljšano rukovanje greškama keša",
       "summary": "Poboljšava rukovanje greškama keša i čini CLI tok pouzdanijim.",

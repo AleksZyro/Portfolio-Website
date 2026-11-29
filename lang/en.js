@@ -604,6 +604,15 @@ portfolioLanguages.register("en", {
         "Filesystem"
       ]
     },
+    "sshfs75": {
+      "title": "Fall back to md5sum when uname fails",
+      "summary": "Adds an md5sum fallback when uname cannot run on the remote system.",
+      "tags": [
+        "Python",
+        "Filesystem",
+        "Tests"
+      ]
+    },
     "vaultCleaner75": {
       "title": "Improve cache error handling",
       "summary": "Improves cache error handling and makes the CLI flow more robust.",

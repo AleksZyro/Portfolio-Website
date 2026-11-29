@@ -604,6 +604,15 @@ portfolioLanguages.register("fr", {
         "Filesystem"
       ]
     },
+    "sshfs75": {
+      "title": "Utiliser md5sum si uname échoue",
+      "summary": "Ajoute un recours à md5sum lorsque uname ne peut pas être exécuté sur le système distant.",
+      "tags": [
+        "Python",
+        "Filesystem",
+        "Tests"
+      ]
+    },
     "vaultCleaner75": {
       "title": "Améliorer la gestion des erreurs de cache",
       "summary": "Améliore la gestion des erreurs de cache et renforce le flux CLI.",
