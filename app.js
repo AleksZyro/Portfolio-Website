@@ -304,11 +304,14 @@ document.querySelectorAll('.nav-list a[href^="#"], .hero-actions a[href^="#"]').
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const target = link.hash;
-    if (!document.getElementById(target.slice(1).split(/[?&]/)[0])) return;
+    const section = document.getElementById(target.slice(1).split(/[?&]/)[0]);
+    if (!section) return;
     event.preventDefault();
     setMenuState(false);
     scrollToSection(target);
-    setActiveNav(target.slice(1));
+    if (!section.hasAttribute('tabindex')) section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    setActiveNav(section.id);
   });
 });
 

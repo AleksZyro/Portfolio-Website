@@ -375,3 +375,15 @@ test("navigation reliability: the translated mobile menu label reflects its acti
   await page.keyboard.press("Escape");
   await expect(toggle).toHaveAccessibleName("Open menu");
 });
+
+test("navigation reliability: activating a mobile link focuses its destination", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const toggle = page.locator(".nav-toggle");
+  await toggle.press("Enter");
+  const career = page.locator('#nav-list a[href="#career"]');
+  await career.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#career")).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page).toHaveURL(/#career$/);
+});
