@@ -300,9 +300,10 @@ if (navToggle && navList) {
 document.querySelectorAll('.nav-list a[href^="#"], .hero-actions a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const target = link.hash;
+    if (!document.getElementById(target.slice(1).split(/[?&]/)[0])) return;
     event.preventDefault();
     setMenuState(false);
-    const target = link.hash;
     scrollToSection(target);
     setActiveNav(target.slice(1));
   });

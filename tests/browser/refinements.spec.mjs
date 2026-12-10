@@ -351,3 +351,15 @@ test("navigation reliability: only the current section link carries aria-current
   await expect(career).not.toHaveAttribute("aria-current", "location");
   await expect(page.locator("#nav-list a[aria-current]")).toHaveCount(1);
 });
+
+test("navigation reliability: a missing target retains normal link handling", async ({ page }) => {
+  const cancelled = await page.locator('#nav-list a[href="#career"]').evaluate((link) => {
+    link.setAttribute("href", "#missing-regression-fixture");
+    const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+    return !link.dispatchEvent(click);
+  });
+
+  expect(cancelled).toBe(false);
+  await expect(page).toHaveURL(/#missing-regression-fixture$/);
+  await expect(page.locator('#nav-list a[href="#missing-regression-fixture"]')).toHaveCount(1);
+});
