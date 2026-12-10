@@ -273,6 +273,10 @@ const setActiveNav = (sectionId) => {
 };
 
 if (navToggle && navList) {
+  const desktopNavigation = window.matchMedia('(min-width: 960px)');
+  desktopNavigation.addEventListener('change', () => {
+    setMenuState(false);
+  });
   navToggle.addEventListener('click', () => {
     const expanded = navToggle.getAttribute('aria-expanded') === 'true';
     setMenuState(!expanded);

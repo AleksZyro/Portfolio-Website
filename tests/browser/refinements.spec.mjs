@@ -326,3 +326,15 @@ test("navigation reliability: clicking outside the mobile menu dismisses it", as
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(nav).toBeHidden();
 });
+
+test("navigation reliability: a breakpoint change clears the previous mobile menu state", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const toggle = page.locator(".nav-toggle");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#nav-list")).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(page.locator("#nav-list")).toBeHidden();
+});
