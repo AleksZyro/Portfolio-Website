@@ -315,3 +315,14 @@ test("navigation reliability: Escape closes an open mobile menu", async ({ page 
   await expect(toggle).toBeFocused();
   await expect(nav).toBeHidden();
 });
+
+test("navigation reliability: clicking outside the mobile menu dismisses it", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const toggle = page.locator(".nav-toggle");
+  const nav = page.locator("#nav-list");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.mouse.click(4, 800);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(nav).toBeHidden();
+});
