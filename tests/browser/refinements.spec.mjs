@@ -338,3 +338,16 @@ test("navigation reliability: a breakpoint change clears the previous mobile men
   await page.setViewportSize({ width: 375, height: 812 });
   await expect(page.locator("#nav-list")).toBeHidden();
 });
+
+test("navigation reliability: only the current section link carries aria-current", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  const contact = page.locator('#nav-list a[href="#contact"]');
+  const career = page.locator('#nav-list a[href="#career"]');
+  await career.click();
+  await expect(career).toHaveAttribute("aria-current", "location");
+  await expect(page.locator("#nav-list a[aria-current]")).toHaveCount(1);
+  await contact.click();
+  await expect(contact).toHaveAttribute("aria-current", "location");
+  await expect(career).not.toHaveAttribute("aria-current", "location");
+  await expect(page.locator("#nav-list a[aria-current]")).toHaveCount(1);
+});

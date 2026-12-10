@@ -269,6 +269,8 @@ const setActiveNav = (sectionId) => {
   navLinks.forEach((link) => {
     const active = link.getAttribute('href') === `#${sectionId}`;
     link.classList.toggle('is-active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
 };
 
