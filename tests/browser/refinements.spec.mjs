@@ -363,3 +363,15 @@ test("navigation reliability: a missing target retains normal link handling", as
   await expect(page).toHaveURL(/#missing-regression-fixture$/);
   await expect(page.locator('#nav-list a[href="#missing-regression-fixture"]')).toHaveCount(1);
 });
+
+test("navigation reliability: the translated mobile menu label reflects its action", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.locator("#language-menu-button").click();
+  await page.locator('#language-menu [data-lang="en"]').press("Enter");
+  const toggle = page.locator(".nav-toggle");
+  await expect(toggle).toHaveAccessibleName("Open menu");
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleName("Close menu");
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAccessibleName("Open menu");
+});

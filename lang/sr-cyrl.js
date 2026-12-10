@@ -6,6 +6,7 @@ portfolioLanguages.register("sr-cyrl", {
     "mainNav": "Главна навигација",
     "home": "Почетна страница",
     "openMenu": "Отвори мени",
+    "closeMenu": "Затвори мени",
     "language": "Промени језик",
     "chooseLanguage": "Изабери језик",
     "currentWork": "Тренутни пројекти",

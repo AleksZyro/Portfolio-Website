@@ -244,6 +244,9 @@ const setMenuState = (isOpen) => {
   if (!navToggle || !navList) return;
   navList.classList.toggle('is-open', isOpen);
   navToggle.setAttribute('aria-expanded', String(isOpen));
+  const label = isOpen ? 'a11y.closeMenu' : 'a11y.openMenu';
+  navToggle.setAttribute('data-i18n-aria', label);
+  navToggle.setAttribute('aria-label', t(label, isOpen ? 'Menü schliessen' : 'Menü öffnen'));
 };
 
 const scrollToSection = (targetId, behavior = 'smooth') => {
