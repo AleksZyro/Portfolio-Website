@@ -244,6 +244,9 @@ const setMenuState = (isOpen) => {
   if (!navToggle || !navList) return;
   navList.classList.toggle('is-open', isOpen);
   navToggle.setAttribute('aria-expanded', String(isOpen));
+  const label = isOpen ? 'a11y.closeMenu' : 'a11y.openMenu';
+  navToggle.setAttribute('data-i18n-aria', label);
+  navToggle.setAttribute('aria-label', t(label, isOpen ? 'Menü schliessen' : 'Menü öffnen'));
 };
 
 const scrollToSection = (targetId, behavior = 'smooth') => {
@@ -269,24 +272,46 @@ const setActiveNav = (sectionId) => {
   navLinks.forEach((link) => {
     const active = link.getAttribute('href') === `#${sectionId}`;
     link.classList.toggle('is-active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
 };
 
 if (navToggle && navList) {
+  const desktopNavigation = window.matchMedia('(min-width: 960px)');
+  desktopNavigation.addEventListener('change', () => {
+    setMenuState(false);
+  });
   navToggle.addEventListener('click', () => {
     const expanded = navToggle.getAttribute('aria-expanded') === 'true';
     setMenuState(!expanded);
+  });
+  document.addEventListener('click', (event) => {
+    if (!navToggle.contains(event.target) && !navList.contains(event.target)) {
+      setMenuState(false);
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented ||
+        navToggle.getAttribute('aria-expanded') !== 'true' || modal?.open) return;
+    event.preventDefault();
+    setMenuState(false);
+    navToggle.focus();
   });
 }
 
 document.querySelectorAll('.nav-list a[href^="#"], .hero-actions a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const target = link.hash;
+    const section = document.getElementById(target.slice(1).split(/[?&]/)[0]);
+    if (!section) return;
     event.preventDefault();
     setMenuState(false);
-    const target = link.hash;
     scrollToSection(target);
-    setActiveNav(target.slice(1));
+    if (!section.hasAttribute('tabindex')) section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    setActiveNav(section.id);
   });
 });
 

@@ -6,6 +6,7 @@ portfolioLanguages.register("de", {
     "mainNav": "Hauptnavigation",
     "home": "Startseite",
     "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schliessen",
     "language": "Sprache wechseln",
     "chooseLanguage": "Sprache auswählen",
     "currentWork": "Aktuelle Projekte",

@@ -302,3 +302,88 @@ test("project previews preload and never display a stale image during decoding",
   await expect(page.locator("#modal-preview-image")).toBeVisible();
   await expect(page.locator("#modal-preview-image")).toHaveAttribute("src", /sortlab-demo/);
 });
+
+test("navigation reliability: Escape closes an open mobile menu", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const toggle = page.locator(".nav-toggle");
+  const nav = page.locator("#nav-list");
+  await toggle.click();
+  await expect(nav).toBeVisible();
+  await nav.locator("a").first().focus();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toBeFocused();
+  await expect(nav).toBeHidden();
+});
+
+test("navigation reliability: clicking outside the mobile menu dismisses it", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const toggle = page.locator(".nav-toggle");
+  const nav = page.locator("#nav-list");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.mouse.click(4, 800);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(nav).toBeHidden();
+});
+
+test("navigation reliability: a breakpoint change clears the previous mobile menu state", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const toggle = page.locator(".nav-toggle");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#nav-list")).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(page.locator("#nav-list")).toBeHidden();
+});
+
+test("navigation reliability: only the current section link carries aria-current", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  const contact = page.locator('#nav-list a[href="#contact"]');
+  const career = page.locator('#nav-list a[href="#career"]');
+  await career.click();
+  await expect(career).toHaveAttribute("aria-current", "location");
+  await expect(page.locator("#nav-list a[aria-current]")).toHaveCount(1);
+  await contact.click();
+  await expect(contact).toHaveAttribute("aria-current", "location");
+  await expect(career).not.toHaveAttribute("aria-current", "location");
+  await expect(page.locator("#nav-list a[aria-current]")).toHaveCount(1);
+});
+
+test("navigation reliability: a missing target retains normal link handling", async ({ page }) => {
+  const cancelled = await page.locator('#nav-list a[href="#career"]').evaluate((link) => {
+    link.setAttribute("href", "#missing-regression-fixture");
+    const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+    return !link.dispatchEvent(click);
+  });
+
+  expect(cancelled).toBe(false);
+  await expect(page).toHaveURL(/#missing-regression-fixture$/);
+  await expect(page.locator('#nav-list a[href="#missing-regression-fixture"]')).toHaveCount(1);
+});
+
+test("navigation reliability: the translated mobile menu label reflects its action", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.locator("#language-menu-button").click();
+  await page.locator('#language-menu [data-lang="en"]').press("Enter");
+  const toggle = page.locator(".nav-toggle");
+  await expect(toggle).toHaveAccessibleName("Open menu");
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleName("Close menu");
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAccessibleName("Open menu");
+});
+
+test("navigation reliability: activating a mobile link focuses its destination", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const toggle = page.locator(".nav-toggle");
+  await toggle.press("Enter");
+  const career = page.locator('#nav-list a[href="#career"]');
+  await career.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#career")).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page).toHaveURL(/#career$/);
+});

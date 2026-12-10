@@ -6,6 +6,7 @@ portfolioLanguages.register("sr", {
     "mainNav": "Glavna navigacija",
     "home": "Početna stranica",
     "openMenu": "Otvori meni",
+    "closeMenu": "Zatvori meni",
     "language": "Promeni jezik",
     "chooseLanguage": "Izaberi jezik",
     "currentWork": "Trenutni projekti",
