@@ -302,3 +302,16 @@ test("project previews preload and never display a stale image during decoding",
   await expect(page.locator("#modal-preview-image")).toBeVisible();
   await expect(page.locator("#modal-preview-image")).toHaveAttribute("src", /sortlab-demo/);
 });
+
+test("navigation reliability: Escape closes an open mobile menu", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const toggle = page.locator(".nav-toggle");
+  const nav = page.locator("#nav-list");
+  await toggle.click();
+  await expect(nav).toBeVisible();
+  await nav.locator("a").first().focus();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toBeFocused();
+  await expect(nav).toBeHidden();
+});

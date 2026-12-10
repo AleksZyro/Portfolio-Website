@@ -277,6 +277,13 @@ if (navToggle && navList) {
     const expanded = navToggle.getAttribute('aria-expanded') === 'true';
     setMenuState(!expanded);
   });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented ||
+        navToggle.getAttribute('aria-expanded') !== 'true' || modal?.open) return;
+    event.preventDefault();
+    setMenuState(false);
+    navToggle.focus();
+  });
 }
 
 document.querySelectorAll('.nav-list a[href^="#"], .hero-actions a[href^="#"]').forEach((link) => {
