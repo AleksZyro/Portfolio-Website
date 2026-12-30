@@ -43,12 +43,12 @@ async function applyLegalLanguage(requested) {
   }));
 
   portfolioLanguages.apply(code);
-  const selected = updateLegalMenu(code);
-  languageLabel.textContent = selected.textContent.trim();
-  languageFlag.className = selected.querySelector('.flag').className;
+  updateLegalMenu(code);
 }
 
-const updateLegalMenu = portfolioLanguages.bindMenu(languageButton, languageMenu, applyLegalLanguage);
+const updateLegalMenu = portfolioLanguages.bindMenu(languageButton, languageMenu, applyLegalLanguage, {
+  label: languageLabel, flag: languageFlag
+});
 window.addEventListener('pageshow', resetHorizontalScroll);
 window.addEventListener('resize', resetHorizontalScroll);
 applyLegalLanguage(portfolioLanguages.initial()).then(() => {

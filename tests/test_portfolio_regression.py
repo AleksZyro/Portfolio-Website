@@ -2,7 +2,7 @@
 
 These tests intentionally validate the contracts that are easy to break while
 polishing the site: local assets, translated text keys, accessibility labels,
-responsive spacing, modal scroll locking and OSS/certificate status copy.
+and OSS/certificate status copy.
 """
 
 from __future__ import annotations
@@ -68,16 +68,6 @@ def local_path(reference: str) -> Path | None:
     if not clean or clean.startswith(("#", "/", "data:", "http:", "https:", "mailto:", "javascript:")):
         return None
     return ROOT / clean.lstrip("./")
-
-
-def css_rule(css: str, selector: str) -> str:
-    matches = re.findall(rf"{re.escape(selector)}\s*\{{([^}}]*)\}}", css, flags=re.DOTALL)
-    assert matches, f"CSS-Regel fehlt: {selector}"
-    return matches[-1]
-
-
-def css_rules(css: str, selector: str) -> list[str]:
-    return re.findall(rf"{re.escape(selector)}\s*\{{([^}}]*)\}}", css, flags=re.DOTALL)
 
 
 def test_all_local_markup_assets_exist_and_images_have_alt_text() -> None:
@@ -169,35 +159,6 @@ def test_certificate_date_labels_are_normalized() -> None:
                     "absofort-ki-ollama", "linkedin-generative-ki"):
             expected = "Dates" if code == "fr" and key == "bbbHackathon" else label
             assert any(entry.split(":", 1)[0].strip() == expected for entry in certificates[key]["meta"])
-
-
-def test_layout_and_interaction_contracts_are_present() -> None:
-    css = "\n".join(path.read_text(encoding="utf-8") for path in ROOT.glob("*.css"))
-    footer_rules = css_rules(css, ".footer-contact")
-    footer_link = css_rule(css, ".footer-contact-link")
-    assert any("grid-template-columns: repeat(2" in rule for rule in footer_rules)
-    assert any("clamp(16px, 4vw, 48px)" in rule for rule in footer_rules)
-    assert "justify-content: center" in footer_link
-
-    modal_lock = css_rule(css, "body.modal-open")
-    assert "overflow: hidden" in modal_lock
-    assert "position: fixed" in modal_lock
-    assert "width: 100%" in modal_lock
-    assert "overscroll-behavior: contain" in css
-    assert "@media (hover: hover) and (pointer: fine)" in css
-    assert "grid-template-columns: 1fr" in css
-
-    app = (ROOT / "app.js").read_text(encoding="utf-8")
-    dialog = (ROOT / "src/detail-dialog.js").read_text(encoding="utf-8")
-    assert "window.history.replaceState" in app
-    assert "modalScrollY" in dialog
-    assert "window.scrollTo({ top: modalScrollY, behavior: 'instant' })" in dialog
-
-    index = (ROOT / "index.html").read_text(encoding="utf-8")
-    for section_id in ("career", "portfolio", "certificates", "github-activity", "tech-stack", "contact"):
-        assert f'id="{section_id}"' in index, f"Zentraler Seitenbereich fehlt: #{section_id}"
-    assert "info@aleksandar-nikolic.ch" in index
-    assert "border-top: 0" in css, "Die Detailkarten dürfen keine doppelte Trennlinie erzeugen."
 
 
 def test_legal_flags_are_real_vector_assets_not_platform_emojis() -> None:

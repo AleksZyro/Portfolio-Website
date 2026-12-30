@@ -11,25 +11,11 @@
   font-display: swap;
 }
 :root {
-  --bg-900: #f6f7f8;
-  --bg-850: #eff1f3;
-  --bg-800: #e7e9ed;
-  --surface: #fff;
-  --surface-strong: #fff;
-  --line: #d6dbe1;
-  --text: #20262d;
-  --muted: #59636f;
-  --accent: #354955;
-  --accent-2: #354955;
   --shadow: none;
-  --texture-ink: transparent;
-  --texture-mark: transparent;
   --radius-lg: 6px;
   --radius-md: 4px;
-  color-scheme: light;
 }
 body.identity-preview {
-  background: #f6f7f8;
   font-family: Identity, "Segoe UI", sans-serif;
 }
 .identity-preview::before {
@@ -40,9 +26,7 @@ body.identity-preview {
   max-width: 1240px;
 }
 .identity-preview .site-header {
-  background: #f6f7f8f5;
   backdrop-filter: blur(12px);
-  box-shadow: none;
   border-bottom: 1px solid var(--line);
 }
 .identity-preview .brand-latin,
@@ -52,19 +36,15 @@ body.identity-preview {
   font-family: Identity, "Segoe UI", sans-serif;
 }
 .identity-preview .brand-latin em {
-  color: var(--text);
   font-style: normal;
 }
 .identity-preview .hero {
-  padding-top: 60px;
-  padding-bottom: 40px;
   background: none;
 }
 .identity-preview .bg-glow {
   display: none;
 }
 .identity-preview .hero-grid {
-  display: grid;
   grid-template-columns: minmax(0, 900px);
   gap: 70px;
   align-items: center;
@@ -81,29 +61,12 @@ body.identity-preview {
 }
 .identity-preview h1 {
   font-size: clamp(56px, 6.8vw, 88px);
-  letter-spacing: -5px;
-  line-height: 1.02;
-  font-weight: 500;
-  margin: 20px 0;
 }
 .identity-preview #hero-last-name {
   color: #596874;
 }
-.identity-preview .hero-copy p {
-  font-size: 13px;
-  line-height: 1.7;
-}
-.identity-preview .hero-copy .kicker {
-  font-size: 10px;
-  letter-spacing: 1.7px;
-  color: var(--muted);
-}
 .identity-preview .hero-copy .identity-role {
-  font-size: 19px;
-  font-weight: 500;
   line-height: 1.4;
-  max-width: 420px;
-  color: var(--text);
   margin-bottom: 20px;
 }
 .identity-preview .availability-note {
@@ -119,29 +82,12 @@ body.identity-preview {
 .identity-preview .hero-bridge {
   font-size: 12px;
 }
-.identity-preview .hero-actions {
-  margin-top: 24px;
-}
 .identity-preview .btn {
-  border-radius: 4px;
-  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
-  padding: 11px 16px;
   box-shadow: none;
 }
-.identity-preview .btn-primary {
-  background: #25333e;
-  color: #fff;
-}
-.identity-preview .btn-secondary {
-  background: transparent;
-  color: var(--text);
-  border-color: #cbd1d8;
-}
 .identity-preview .current-work {
-  margin-top: 55px;
   background: none;
 }
 .identity-preview .current-work-grid {
@@ -152,46 +98,26 @@ body.identity-preview {
   box-shadow: none;
 }
 .identity-preview .current-work-card {
-  padding: 16px 0;
   border-color: var(--line);
 }
-.identity-preview .current-work-card h3 {
-  font-size: 14px;
-  font-weight: 500;
-}
-.identity-preview .current-work-status {
-  font-size: 10px;
-  color: var(--muted);
-}
 .identity-preview .section:not(.hero) {
-  padding-block: 65px;
   border-top: 1px solid var(--line);
-}
-.identity-preview .section-head {
-  margin-bottom: 35px;
 }
 .identity-preview h2 {
   font-size: clamp(28px, 3vw, 41px);
-  font-weight: 500;
-  letter-spacing: -1.5px;
 }
 .identity-preview .section-subline {
   color: var(--muted);
   font-size: 13px;
 }
 .identity-preview .nav-list a {
-  font-size: 11px;
   min-height: 44px;
   display: flex;
   align-items: center;
-  border-radius: 3px;
-  color: var(--muted);
 }
 .identity-preview .nav-list a.active,
 .identity-preview .nav-list a.is-active,
 .identity-preview .nav-list a[aria-current] {
-  background: #e6eaee;
-  color: #20262d;
   box-shadow: none;
 }
 .identity-preview .lang-menu,
@@ -201,15 +127,6 @@ body.identity-preview {
   border-color: var(--line);
   border-radius: 4px;
 }
-.identity-preview .lang-option {
-  color: var(--text);
-}
-.identity-preview .nav-toggle {
-  background: #e7ebee;
-}
-.identity-preview .nav-toggle span {
-  background: var(--text);
-}
 .identity-preview .career-card,
 .identity-preview .github-card {
   background: transparent;
@@ -217,53 +134,21 @@ body.identity-preview {
   box-shadow: none;
   border-radius: 4px;
 }
-.identity-preview .career-card {
-  background: #fff;
-  padding: 24px;
-}
-.identity-preview .career-path path {
-  stroke: #a7b2bd;
-}
-.identity-preview .career-dot {
-  background: #657480;
-  box-shadow: 0 0 0 5px #e7ebee;
-}
-.identity-preview .career-badge {
-  background: #e7ebee;
-  color: var(--text);
-  border-color: var(--line);
-}
 
-.identity-preview .project-list-item.is-active {
-  background: #e7ebee;
-}
 .identity-preview .item-card,
 .identity-preview .certificate-card {
   color: var(--text);
-}
-.identity-preview .compact-certificates .certificate-preview.has-image {
-  background: #e9ecef;
-  border-color: var(--line);
-  border-radius: 4px;
 }
 .identity-preview .contribution-strip {
   background: #111827;
   border-radius: 4px;
 }
 .identity-preview .github-stat {
-  color: var(--text);
   background: none;
   border-color: var(--line);
 }
 .identity-preview .site-footer {
-  background: #e9ecef;
   border-top: 1px solid var(--line);
-}
-.identity-preview .footer-contact-link {
-  color: var(--text);
-}
-.identity-preview .footer-legal a {
-  color: var(--muted);
 }
 .identity-preview .modal-card,
 .identity-preview .modal-card.is-document {
@@ -277,27 +162,14 @@ body.identity-preview {
   border-color: var(--line);
 }
 .identity-preview .modal-close {
-  background: #e1e6eb;
   color: var(--text);
-}
-.identity-preview .modal-description,
-.identity-preview #modal-meta {
-  color: var(--muted);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .identity-preview .nav-list a:hover,
   .identity-preview .btn-secondary:hover,
   .identity-preview .github-stat:hover {
-    background: #e6eaee;
-    color: #20262d;
     box-shadow: none;
-  }
-  .identity-preview .btn-primary:hover {
-    background: #465e6e;
-  }
-  .identity-preview .career-card:hover {
-    border-color: #8796a3;
   }
 }
 @media (max-width: 1050px) {
@@ -316,16 +188,12 @@ body.identity-preview {
   .identity-preview .container {
     width: calc(100% - 36px);
   }
-  .identity-preview .hero {
-    padding-top: 30px;
-  }
   .identity-preview .hero-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
   .identity-preview h1 {
     font-size: 62px;
-    letter-spacing: -3px;
   }
   .identity-preview .current-work {
     margin-top: 35px;
@@ -335,21 +203,8 @@ body.identity-preview {
     flex-direction: column;
     gap: 7px;
   }
-  .identity-preview .current-work-card h3 {
-    font-size: 13px;
-  }
-  .identity-preview .nav-list {
-    background: #f6f7f8;
-    border-color: var(--line);
-  }
-  .identity-preview .section:not(.hero) {
-    padding-block: 45px;
-  }
   .identity-preview .footer-contact {
     gap: 20px;
-  }
-  .identity-preview .footer-contact-link {
-    font-size: 14px;
   }
 }
 
@@ -357,7 +212,6 @@ body.identity-preview {
 :root {
   --bg-900: #101217;
   --bg-850: #151920;
-  --bg-800: #1e2530;
   --surface: #151920;
   --surface-strong: #151920;
   --text: #edf0f5;
@@ -390,7 +244,6 @@ body.identity-preview {
   color: #b3c2e0;
 }
 .identity-preview .nav-list a {
-  font-size: 11px;
   border-radius: 30px;
   color: #b3bdcc;
 }
@@ -452,7 +305,6 @@ body.identity-preview {
 .identity-preview .hero-grid {
   display: flex;
   justify-content: center;
-  min-height: 610px;
   text-align: center;
 }
 .identity-preview .hero-copy {
@@ -466,9 +318,7 @@ body.identity-preview {
 }
 .identity-preview h1 {
   font-size: clamp(68px, 10vw, 142px);
-  letter-spacing: -7px;
   line-height: 0.96;
-  font-weight: 500;
   margin: 30px 0;
 }
 .identity-preview #hero-first-name,
@@ -493,13 +343,10 @@ body.identity-preview {
 }
 .identity-preview .hero-copy .availability-note {
   display: inline-block;
-  max-width: 100%;
   margin: 22px 0 0;
   border: 1px solid #b6c8df28;
   border-radius: 40px;
-  padding: 8px 18px;
   background: #ffffff05;
-  font-size: 11px;
   color: #b9c8db;
 }
 .identity-preview .hero-actions {
@@ -596,16 +443,9 @@ body.identity-preview {
   border-color: #ffffff18;
 }
 
-.identity-preview .project-list-item {
-  border-color: var(--line);
-}
-.identity-preview .project-list-item.is-active {
-  background: #1c2531;
-}
 .identity-preview .compact-certificates .certificate-preview.has-image {
   background: #1c2430;
   border-color: #ffffff15;
-  border-radius: 12px;
 }
 .identity-preview .github-card {
   background: transparent;
@@ -705,8 +545,6 @@ body.identity-preview {
     max-width: 100%;
   }
   .identity-preview .hero-copy .availability-note {
-    font-size: 10px;
-    padding: 10px 12px;
     border-radius: 12px;
   }
   .identity-preview .hero-actions {
@@ -737,14 +575,8 @@ body.identity-preview {
 
 
 
-  .identity-preview .current-work-status {
-    font-size: 9px;
-  }
   .identity-preview .career-card {
     padding: 20px;
-  }
-  .identity-preview .footer-contact-link {
-    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -946,14 +778,6 @@ body.identity-preview {
 .modal-description[hidden],
 #modal-meta[hidden] {
   display: none;
-}
-.modal-card.is-document .modal-body {
-  grid-template-areas: none;
-}
-.modal-card.is-document .modal-preview,
-.modal-card.is-document .modal-description,
-.modal-card.is-document #modal-meta {
-  grid-area: auto;
 }
 .modal-card.is-document .modal-copy {
   display: grid;

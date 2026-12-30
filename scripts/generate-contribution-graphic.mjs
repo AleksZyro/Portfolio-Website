@@ -30,11 +30,10 @@ const fetchPublicCalendar = async () => {
   const html = await response.text();
   const totalMatch = html.match(/<h2[^>]*>\s*([\d,.' ]+)\s*contributions?/i);
   const totalContributions = totalMatch ? Number(totalMatch[1].replace(/[^\d]/g, '')) : 0;
-  const dayMatches = [...html.matchAll(/data-date="([^"]+)"[^>]*data-level="([^"]+)"[\s\S]*?<\/td>\s*<tool-tip[^>]*>([\s\S]*?)<\/tool-tip>/g)];
+  const dayMatches = [...html.matchAll(/data-date="([^"]+)"[^>]*data-level="[^"]+"[\s\S]*?<\/td>\s*<tool-tip[^>]*>([\s\S]*?)<\/tool-tip>/g)];
   const contributionDays = dayMatches.map((match) => ({
     date: match[1],
-    contributionCount: contributionCountFromTooltip(match[3]),
-    level: Number(match[2])
+    contributionCount: contributionCountFromTooltip(match[2])
   })).sort((a, b) => a.date.localeCompare(b.date));
 
   if (!contributionDays.length) {
@@ -143,24 +142,21 @@ ${cells}
 </svg>
 `;
 
-await mkdir(path.dirname(output), { recursive: true });
-await writeFile(output, svg, 'utf8');
 const indexHtml = await readFile(indexPath, 'utf8');
 const streakPattern = /(<strong id="github-streak-value">)\d+(<\/strong>)/;
 const longestStreakPattern = /(<strong id="github-longest-streak-value">)\d+(<\/strong>)/;
 const contributionImagePattern = /(<img src="assets\/contribution-graphic\.svg)(?:\?v=[^"]*)?("[^>]*>)/;
-const updatedIndexHtml = indexHtml
-  .replace(streakPattern, `$1${currentStreak}$2`)
-  .replace(longestStreakPattern, `$1${longestPast}$2`)
-  .replace(
-    contributionImagePattern,
-    `$1?v=${today}$2`
-  );
 if (!streakPattern.test(indexHtml) || !longestStreakPattern.test(indexHtml)) {
   throw new Error(`Could not update GitHub streak in ${indexPath}.`);
 }
 if (!contributionImagePattern.test(indexHtml)) {
   throw new Error(`Could not update contribution image cache key in ${indexPath}.`);
 }
+const updatedIndexHtml = indexHtml
+  .replace(streakPattern, (_, start, end) => start + currentStreak + end)
+  .replace(longestStreakPattern, (_, start, end) => start + longestPast + end)
+  .replace(contributionImagePattern, (_, start, end) => start + '?v=' + today + end);
+await mkdir(path.dirname(output), { recursive: true });
+await writeFile(output, svg, 'utf8');
 await writeFile(indexPath, updatedIndexHtml, 'utf8');
 console.log(`Updated GitHub streaks: ${currentStreak} active, ${longestPast} longest past.`);

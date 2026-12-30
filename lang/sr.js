@@ -10,7 +10,6 @@ portfolioLanguages.register("sr", {
     "language": "Promeni jezik",
     "chooseLanguage": "Izaberi jezik",
     "currentWork": "Trenutni projekti",
-    "projectSpotlight": "Istaknuti projekat",
     "projectList": "Lista projekata",
     "certificateList": "Lista sertifikata",
     "githubActivity": "GitHub aktivnost",
@@ -20,7 +19,6 @@ portfolioLanguages.register("sr", {
   },
   "nav": {
     "home": "O meni",
-    "about": "O meni",
     "career": "Razvoj",
     "tech": "Teh stek",
     "portfolio": "Projekti",
@@ -31,72 +29,13 @@ portfolioLanguages.register("sr", {
   "hero": {
     "kicker": "O meni",
     "description": "U IMS-u sam sa fokusom na razvoj aplikacija i radim na Python alatima, web interfejsima, API-jima, testovima i obradi podataka.",
-    "projectsKicker": "Odabrani projekti",
-    "projectsTitle": "Lako proverljivo",
-    "projectPathlab": "Vizualizacija ruta, testovi, GitHub",
-    "projectSortlab": "Algoritmi sortiranja, React/Vite",
-    "projectVsw": "Defanzivne provere, timski projekat",
-    "projectBesp": "Lokalna Python simulacija",
     "ctaPortfolio": "Pogledaj projekte",
     "ctaContact": "Kontakt",
-    "ctaEmail": "E-mail",
-    "proofRepos": "javni repozitorijumi",
-    "proofMerges": "open-source mergeovi",
-    "proofStreak": "GitHub Daily Streak",
     "availability": "Tražim praksu u Švajcarskoj za 2027/2028.",
     "alias": "Na GitHubu i u projektima koristim developersko ime AleksZyro.",
-    "ctaGithub": "GitHub",
     "title": "Praktični web i Python projekti",
     "about": "Važni su mi jasni korisnički interfejsi, razumljiv kod, timski rad i iskren status projekata.",
     "bridge": "Posebno me zanima kako mali alati postaju pouzdane aplikacije: sa jasnom strukturom, razumljivim korišćenjem i dobro dokumentovanim izmenama."
-  },
-  "focus": {
-    "kicker": "Trenutno",
-    "title": "Oblasti rada",
-    "subline": "Kratak pregled oblasti u kojima trenutno praktično radim.",
-    "web": {
-      "tab": "Web",
-      "title": "Web",
-      "text": "Web interfejsi za projekte učenja, dashboarde i portfolio projekte.",
-      "points": [
-        "HTML/CSS",
-        "JavaScript",
-        "React/Vite"
-      ],
-      "status": "Praksa: PathLab, SortLab, VSW"
-    },
-    "backend": {
-      "tab": "Backend",
-      "title": "Backend",
-      "text": "Mali API-ji i lokalni servisi sa jasnom logikom podataka.",
-      "points": [
-        "FastAPI",
-        "pytest",
-        "SQLite/JSON"
-      ],
-      "status": "Praksa: VSW, lokalni alati"
-    },
-    "cloud": {
-      "tab": "Alati",
-      "title": "Alati",
-      "text": "Projektni rad sa kontrolom verzija, jednostavnim workflowovima i lokalnim setupima.",
-      "points": [
-        "Git i GitHub",
-        "Docker osnove"
-      ],
-      "status": "Praksa: testovi i buildovi"
-    },
-    "automation": {
-      "tab": "Automatizacija",
-      "title": "Automatizacija",
-      "text": "Skripte za lokalne tokove rada, pokretanje alata i jednostavne ponavljajuće zadatke.",
-      "points": [
-        "PowerShell",
-        "CLI alati",
-        "lokalni pomoćnici"
-      ],
-      "status": "Praksa: Windows alati"
-    }
   },
   "currentWork": {
     "kicker": "Trenutno",
@@ -143,19 +82,16 @@ portfolioLanguages.register("sr", {
       "hackathon": {
         "type": "Događaj",
         "title": "Baden hakaton",
-        "period": "2026",
         "description": "Hakaton \"Baden hackt\" sa fokusom na timski rad, razvoj ideja i brzu tehničku realizaciju."
       },
       "fhnw": {
         "type": "Hakaton",
         "title": "FHNW hakaton",
-        "period": "2026",
         "description": "Učešće na FHNW hakatonu 2026, sa fokusom na timski rad, razvoj ideja i tehničku realizaciju."
       },
       "certificates": {
         "type": "Dodatno obrazovanje",
         "title": "CyberSecurity, OWASP i samostalno učenje",
-        "period": "2025 - 2026",
         "description": "Dodatno učenje u oblastima CyberSecurity, OWASP, etičkog hakovanja, lokalne veštačke inteligencije i open-source modela."
       },
       "ims": {
@@ -167,15 +103,9 @@ portfolioLanguages.register("sr", {
       "school": {
         "type": "Škola",
         "title": "Bezirksschule Buchs AG",
-        "period": "2021 - 2024",
         "description": "Tu sam izgradio svoju školsku osnovu i dodatno razvio interesovanje za informatiku, tehniku i strukturisano učenje."
       }
     }
-  },
-  "stats": {
-    "projects": "Projekti",
-    "certificates": "Sertifikati",
-    "years": "Godine kodiranja"
   },
   "tech": {
     "kicker": "Teh stek",
@@ -185,72 +115,23 @@ portfolioLanguages.register("sr", {
     "kicker": "Projekti",
     "title": "Odabrani radovi",
     "subline": "Explorer projekata sa stackom, linkovima i kratkim napomenama.",
-    "certificatesTitle": "Sertifikati",
-    "certificatesSubline": "PDF dokazi sa pregledom i preuzimanjem.",
-    "detailKicker": "Detalji projekta",
-    "detailStatus": "Status",
-    "detailStack": "Stack",
-    "detailRole": "Uloga",
-    "detailLearning": "Učenje",
-    "tabs": {
-      "projects": "Projekti",
-      "certificates": "Sertifikati"
-    },
     "detailsButton": "Prikaži detalje",
-    "empty": {
-      "projects": {
-        "title": "Projekti: Još nema sadržaja"
-      },
-      "certificates": {
-        "title": "Sertifikati: Još nema sadržaja"
-      },
-      "description": "Podaci sa pravim screenshotovima i opisima biće dodati sutra.",
-      "previewButton": "Otvori pregled detalja",
-      "modalDescription": "Scaffold za detalje/zoom je aktivan i spreman za stvarne podatke.",
-      "modalMeta": [
-        "Naslov",
-        "Kratak opis",
-        "Slika/screenshot",
-        "Tehnologije ili dokaz",
-        "Eksterni link (opciono)"
-      ]
-    },
-    "detailEmptyTitle": "Izaberi projekat",
-    "detailEmptyText": "Klikni na projektnu karticu da vidiš status, stack, ulogu i šta sam naučio.",
     "moreProjectsTitle": "Dodatni projekti",
     "moreProjectsSubline": "Dodatni projekti koje sam završio ili ih još trenutno razvijam.",
     "projectInformation": "Informacije o projektu"
   },
-  "filters": {
-    "all": "Svi",
-    "visualization": "Vizualizacija",
-    "inProgress": "U radu"
-  },
   "contact": {
     "kicker": "Kontakt",
     "title": "Kontakt i pravno",
-    "description": "Za praksu u Švajcarskoj za 2027/2028, pitanja ili saradnju dostupan sam putem e-maila.",
-    "emailLabel": "E-mail",
-    "linkedinLabel": "LinkedIn",
-    "mailLabel": "",
-    "schoolMailLabel": ""
+    "description": "Za praksu u Švajcarskoj za 2027/2028, pitanja ili saradnju dostupan sam putem e-maila."
   },
   "modal": {
-    "close": "Zatvori",
-    "title": "Detaljni prikaz",
-    "projectKicker": "Detalji projekta",
-    "certificateKicker": "Sertifikat",
-    "openImage": "Otvori pregled u novoj kartici"
+    "title": "Detaljni prikaz"
   },
   "portfolioDownloadButton": "Preuzmi PDF",
   "portfolioCourseButton": "Kurs na LinkedIn Learningu",
   "footer": {
-    "rights": "Sva prava zadržana.",
-    "legalLink": "Impresum i privatnost",
-    "tagline": "IMS razvoj aplikacija · Portfolio",
-    "imprintLink": "Impresum",
-    "privacyLink": "Izjava o privatnosti",
-    "cookieLink": "Kukiji"
+    "legalLink": "Impresum i privatnost"
   },
   "github": {
     "kicker": "GitHub",
@@ -268,24 +149,7 @@ portfolioLanguages.register("sr", {
     "currentStreak": "dana trenutnog niza",
     "longestStreak": "dana najdužeg završenog niza",
     "mergedLabel": "Merdžovano",
-    "completedLabel": "Završeno",
     "streakPeriod": "(12 meseci)"
-  },
-  "legal": {
-    "kicker": "Pravno",
-    "title": "Impresum, privatnost i kukiji",
-    "subline": "Kratko, jasno i bez tracking spama.",
-    "privacyTitle": "Privatnost",
-    "privacyText": "Nema formulara, nema analitike i nema reklamnih trackera. Hosting provajder obrađuje samo tehnički neophodne pristupne podatke pri otvaranju stranice.",
-    "cookieTitle": "Kukiji",
-    "cookieText": "Nema tracking kukija. Lokalno se čuva samo izabrani jezik, da bi podešavanje ostalo zapamćeno.",
-    "externalTitle": "Eksterni sadržaj",
-    "externalText": "Slike projekata, sertifikati i GitHub grafika učitavaju se lokalno. Eksterni linkovi otvaraju se tek nakon klika.",
-    "imprintTitle": "Impresum",
-    "imprintText": "Privatna portfolio stranica Aleksandra Nikolića. Kontakt je moguć preko e-maila u podnožju.",
-    "contactLink": "Kontaktiraj me",
-    "unifiedTitle": "Impresum i pravne informacije",
-    "unifiedText": "Jedno zajedničko objašnjenje o impresumu, privatnosti, kukijima i hostingu."
   },
   "portfolioItems": {
     "projects": {

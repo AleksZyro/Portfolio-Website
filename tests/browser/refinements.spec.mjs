@@ -156,6 +156,13 @@ test("contact heading has a plain colour and a readable ampersand", async ({
   expect(style.bg).toBe("none");
   expect(style.font).toContain("Segoe UI");
   expect(style.fill).not.toBe("rgba(0, 0, 0, 0)");
+  const contact = page.locator(".footer-contact");
+  const columns = await contact.evaluate((element) =>
+    getComputedStyle(element).gridTemplateColumns.split(/\s+/).length,
+  );
+  const width = page.viewportSize().width;
+  expect(columns).toBe(width <= 720 ? 1 : 2);
+  await expect(contact.locator('a[href="mailto:info@aleksandar-nikolic.ch"]')).toBeVisible();
 });
 test("legal pages share the theme, support languages and return to the home page", async ({
   page,

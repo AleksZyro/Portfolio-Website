@@ -132,6 +132,15 @@ const mergeIcon = () => {
   return icon;
 };
 
+const createExternalLink = (url, className) => {
+  const link = document.createElement('a');
+  link.className = className;
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+};
+
 const renderOpenSourceContributions = () => {
   const contributions = portfolioData.openSourceContributions || [];
   const mergedContributions = contributions.filter((contribution) => !contribution.status || contribution.status === 'merged');
@@ -153,11 +162,7 @@ const renderOpenSourceContributions = () => {
 
   featured.forEach((contribution) => {
     const item = localizedOpenSourceContribution(contribution);
-    const card = document.createElement('a');
-    card.className = 'open-source-pr';
-    card.href = item.url;
-    card.target = '_blank';
-    card.rel = 'noopener noreferrer';
+    const card = createExternalLink(item.url, 'open-source-pr');
     const contributionKind = item.kind === 'issue' ? 'Issue' : 'Pull Request';
     card.setAttribute('aria-label', `${item.repo} ${contributionKind} ${item.number}: ${item.title}`);
 
@@ -213,11 +218,7 @@ const renderOpenSourceContributions = () => {
   moreList.className = 'open-source-more-list';
   additional.forEach((contribution) => {
     const item = localizedOpenSourceContribution(contribution);
-    const link = document.createElement('a');
-    link.className = 'open-source-more-link link-arrow';
-    link.href = item.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
+    const link = createExternalLink(item.url, 'open-source-more-link link-arrow');
     link.textContent = `${item.repo} #${item.number}`;
     if (item.title) link.title = item.title;
     moreList.append(link);
@@ -249,20 +250,21 @@ const setMenuState = (isOpen) => {
   navToggle.setAttribute('aria-label', t(label, isOpen ? 'Menü schliessen' : 'Menü öffnen'));
 };
 
-const scrollToSection = (targetId, behavior = 'smooth') => {
-  const cleanId = targetId.replace(/^#/, '').split(/[?&]/)[0];
-  const section = document.getElementById(cleanId);
-  if (!section) return;
+const sectionFromHash = (hash) =>
+  document.getElementById(hash.replace(/^#/, '').split(/[?&]/)[0]);
 
+const replaceSectionHash = (sectionId) => {
+  const hash = `#${sectionId}`;
+  if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
+};
+
+const scrollToSection = (section, behavior = 'smooth') => {
   const header = document.querySelector('.site-header');
   const headerHeight = header ? Math.ceil(header.getBoundingClientRect().height) : 0;
   const top = Math.max(window.pageYOffset + section.getBoundingClientRect().top - headerHeight - 22, 0);
 
   window.scrollTo({ top, behavior: prefersReducedMotion.matches ? 'instant' : behavior });
-  const nextHash = `#${cleanId}`;
-  if (window.location.hash !== nextHash) {
-    window.history.replaceState(null, '', nextHash);
-  }
+  replaceSectionHash(section.id);
 };
 
 let activeNavSectionId;
@@ -303,12 +305,11 @@ if (navToggle && navList) {
 document.querySelectorAll('.nav-list a[href^="#"], .hero-actions a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    const target = link.hash;
-    const section = document.getElementById(target.slice(1).split(/[?&]/)[0]);
+    const section = sectionFromHash(link.hash);
     if (!section) return;
     event.preventDefault();
     setMenuState(false);
-    scrollToSection(target);
+    scrollToSection(section);
     if (!section.hasAttribute('tabindex')) section.tabIndex = -1;
     section.focus({ preventScroll: true });
     setActiveNav(section.id);
@@ -318,29 +319,19 @@ document.querySelectorAll('.nav-list a[href^="#"], .hero-actions a[href^="#"]').
 const updateNavForScroll = () => {
   if (modal?.open || document.body.classList.contains('modal-open')) return;
   const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-  if (nearBottom) {
-    setActiveNav('contact');
-    if (lastScrollSectionId !== 'contact') {
-      lastScrollSectionId = 'contact';
-      window.history.replaceState(null, '', '#contact');
+  let currentId = 'contact';
+  if (!nearBottom) {
+    currentId = sections[0]?.id || '';
+    const scrollProbe = window.scrollY + 140;
+    for (const section of sections) {
+      if (scrollProbe >= section.offsetTop) currentId = section.id;
     }
-    return;
   }
-
-  let currentId = sections[0] ? sections[0].id : '';
-  const scrollProbe = window.scrollY + 140;
-
-  sections.forEach((section) => {
-    if (scrollProbe >= section.offsetTop) {
-      currentId = section.id;
-    }
-  });
 
   setActiveNav(currentId);
   if (currentId && currentId !== lastScrollSectionId) {
     lastScrollSectionId = currentId;
-    const nextHash = `#${currentId}`;
-    if (window.location.hash !== nextHash) window.history.replaceState(null, '', nextHash);
+    replaceSectionHash(currentId);
   }
 };
 
@@ -348,37 +339,48 @@ window.addEventListener('scroll', updateNavForScroll);
 window.addEventListener('resize', updateNavForScroll);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const createProjectDetailButton = (displayItem, label) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'btn btn-secondary';
-  button.textContent = label;
-  button.addEventListener('click', () => openDetailModal(displayItem, 'projects'));
-  return button;
+const createProjectLink = ({ url, label }, className) => {
+  const link = createExternalLink(url, className);
+  link.textContent = localizedLinkLabel(label);
+  return link;
 };
 
-const createProjectLinks = (links) => {
-  const container = document.createElement('div');
-  container.className = 'project-links';
-  (links || []).forEach((linkItem) => {
-    const link = document.createElement('a');
-    link.className = 'link-arrow';
-    link.href = linkItem.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = localizedLinkLabel(linkItem.label);
-    container.append(link);
+const createDetailsCard = ({ className, title, label, openDetails, buttonClass }) => {
+  const card = document.createElement('article');
+  card.className = className;
+  card.tabIndex = 0;
+  card.setAttribute('aria-label', title + ': ' + label);
+  card.addEventListener('click', (event) => {
+    if (!event.target.closest('button, a')) openDetails();
   });
-  return container;
+  card.addEventListener('keydown', (event) => {
+    if (event.target !== card || !['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    openDetails();
+  });
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  if (buttonClass) button.className = buttonClass;
+  button.textContent = label;
+  button.addEventListener('click', openDetails);
+
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+  actions.append(button);
+  return { card, actions };
 };
 
 const createProjectListItem = (item, number) => {
   const detailsLabel = t('portfolio.projectInformation', 'Projektinformationen');
   const displayItem = localizedPortfolioItem(item, 'projects');
-  const card = document.createElement('article');
-  card.className = 'project-list-item';
-  card.tabIndex = 0;
-  card.setAttribute('aria-label', `${displayItem.title}: ${detailsLabel}`);
+  const { card, actions } = createDetailsCard({
+    className: 'project-list-item',
+    title: displayItem.title,
+    label: detailsLabel,
+    buttonClass: 'btn btn-secondary',
+    openDetails: () => openDetailModal(displayItem, 'projects')
+  });
 
   const index = document.createElement('span');
   index.className = 'project-list-index';
@@ -397,36 +399,26 @@ const createProjectListItem = (item, number) => {
     tag.textContent = tagText;
     tags.append(tag);
   });
-  const actions = document.createElement('div');
-  actions.className = 'card-actions';
-  actions.append(createProjectDetailButton(displayItem, detailsLabel));
-  const links = createProjectLinks(item.links);
-  if (links.children.length) actions.append(links);
+  if (item.links?.length) {
+    const links = document.createElement('div');
+    links.className = 'project-links';
+    links.append(...item.links.map((link) => createProjectLink(link, 'link-arrow')));
+    actions.append(links);
+  }
   content.append(title, description, tags, actions);
   card.append(index, content);
-
-  bindDetailsCard(card, () => openDetailModal(displayItem, 'projects'));
   return card;
-};
-
-const bindDetailsCard = (card, openDetails) => {
-  card.addEventListener('click', (event) => {
-    if (!event.target.closest('button, a')) openDetails();
-  });
-  card.addEventListener('keydown', (event) => {
-    if (event.target !== card || !['Enter', ' '].includes(event.key)) return;
-    event.preventDefault();
-    openDetails();
-  });
 };
 
 const createCertificateCard = (item) => {
   const copy = localizedPortfolioItem(item, 'certificates');
   const detailsLabel = t('portfolio.detailsButton', 'Details anzeigen');
-  const card = document.createElement('article');
-  card.className = 'item-card certificate-card';
-  card.tabIndex = 0;
-  card.setAttribute('aria-label', `${copy.title}: ${detailsLabel}`);
+  const { card, actions } = createDetailsCard({
+    className: 'item-card certificate-card',
+    title: copy.title,
+    label: detailsLabel,
+    openDetails: () => openDetailModal(copy, 'certificates')
+  });
 
   const preview = document.createElement('div');
   preview.className = 'project-preview has-image certificate-preview';
@@ -442,15 +434,6 @@ const createCertificateCard = (item) => {
   title.textContent = copy.title;
   const description = document.createElement('p');
   description.textContent = copy.cardDescription || '';
-  const openDetails = () => openDetailModal(copy, 'certificates');
-  const actions = document.createElement('div');
-  actions.className = 'card-actions';
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = detailsLabel;
-  button.addEventListener('click', openDetails);
-  actions.append(button);
-  bindDetailsCard(card, openDetails);
   card.append(preview, title, description, actions);
   return card;
 };
@@ -558,20 +541,28 @@ const renderTechStack = () => {
         selectedButton?.setAttribute('aria-pressed', 'true');
         card.classList.toggle('has-selected-technology', !isSelected);
         const correct = techId === group.favorite;
-        feedback.textContent = isSelected ? '' : correct
-          ? (techId === 'python' ? t('techGame.python') : t('techGame.favorite').replace('{name}', labelText))
-          : t('techGame.retry');
         feedback.dataset.result = correct ? 'correct' : 'retry';
-        if (isSelected) return;
-        if (!correct && !prefersReducedMotion.matches) {
+        if (isSelected) {
+          feedback.textContent = '';
+          return;
+        }
+        if (correct) {
+          feedback.textContent = techId === 'python'
+            ? t('techGame.python')
+            : t('techGame.favorite').replace('{name}', labelText);
+          if (!celebrated) {
+            celebrated = true;
+            celebrateTechnology(card);
+          }
+          return;
+        }
+
+        feedback.textContent = t('techGame.retry');
+        if (!prefersReducedMotion.matches) {
           button.animate([
             { backgroundColor: 'rgba(239, 100, 100, 0.28)', borderColor: '#ef6464' },
             { backgroundColor: 'transparent', borderColor: 'transparent' }
           ], { duration: 650 });
-        }
-        if (correct && !celebrated) {
-          celebrated = true;
-          celebrateTechnology(card);
         }
       });
 
@@ -625,24 +616,23 @@ const loadLanguage = async (requested) => {
   refreshDynamicTexts();
 
   portfolioLanguages.apply(languageCode);
-  const selectedOption = updateLanguageMenu(languageCode);
-  languageCurrentLabel.textContent = selectedOption.textContent.trim();
-  languageCurrentFlag.className = selectedOption.querySelector('.flag').className;
+  updateLanguageMenu(languageCode);
   updateLegalLinks(languageCode);
   updateMigrationNotice();
 };
 
 const alignInitialHash = () => {
-  const target = initialSectionHash;
-  const cleanId = target.replace(/^#/, '').split(/[?&]/)[0];
-  if (!cleanId || !document.getElementById(cleanId)) return;
+  const section = sectionFromHash(initialSectionHash);
+  if (!section) return;
 
-  scrollToSection(`#${cleanId}`, 'instant');
-  setActiveNav(cleanId);
+  scrollToSection(section, 'instant');
+  setActiveNav(section.id);
 };
 
-const openDetailModal = createDetailDialog(modal, t, localizedLinkLabel);
-const updateLanguageMenu = portfolioLanguages.bindMenu(languageMenuButton, languageMenu, loadLanguage);
+const openDetailModal = createDetailDialog(modal, t, createProjectLink);
+const updateLanguageMenu = portfolioLanguages.bindMenu(languageMenuButton, languageMenu, loadLanguage, {
+  label: languageCurrentLabel, flag: languageCurrentFlag
+});
 
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, obs) => {

@@ -1,4 +1,4 @@
-function createDetailDialog(dialog, translate, linkLabel) {
+function createDetailDialog(dialog, translate, createProjectLink) {
   const card = dialog.querySelector('#modal-card');
   const body = dialog.querySelector('.modal-body');
   const heading = dialog.querySelector('#modal-title');
@@ -53,15 +53,7 @@ function createDetailDialog(dialog, translate, linkLabel) {
       evidence.append(section);
     }
 
-    links.replaceChildren(...(item.links || []).map(({ label, url }) => {
-      const link = document.createElement('a');
-      link.className = 'modal-project-link';
-      link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = linkLabel(label);
-      return link;
-    }));
+    links.replaceChildren(...(item.links || []).map((link) => createProjectLink(link, 'modal-project-link')));
     links.hidden = !links.childElementCount;
   }
 

@@ -1,7 +1,6 @@
 :root {
   --bg-900: #0b1220;
   --bg-850: #0f172a;
-  --bg-800: #162033;
   --surface: rgba(15, 23, 42, 0.9);
   --surface-strong: rgba(15, 23, 42, 0.98);
   --line: rgba(148, 163, 184, 0.22);
@@ -13,8 +12,6 @@
   --radius-lg: 14px;
   --radius-md: 10px;
   --header-h: 70px;
-  --texture-ink: rgba(255, 255, 255, 0.045);
-  --texture-mark: rgba(125, 211, 252, 0.16);
 }
 
 * { box-sizing: border-box; }
@@ -275,14 +272,6 @@ main > section[id].contact { min-height: auto; }
 .hero { overflow: clip; padding-top: clamp(24px, 4vw, 38px); padding-bottom: clamp(28px, 4vw, 44px); }
 .bg-glow { display: none; }
 
-.hero-grid,
-.cards-grid {
-  display: grid;
-  gap: 16px;
-}
-
-.hero-grid { display: block; }
-
 .hero-copy,
 .item-card,
 .modal-card {
@@ -414,31 +403,12 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
   line-height: 1.05;
 }
 
-.project-explorer {
-  display: grid;
-  gap: 0;
-  align-items: start;
-}
-
-.project-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-}
-
 .project-list-item {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
-  gap: 16px;
-  padding: clamp(16px, 2.4vw, 22px);
-  border-bottom: 1px solid var(--line);
-  cursor: pointer;
   transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
 
 .project-list-item:hover,
 .project-list-item:focus-visible {
-  background: rgba(56, 189, 248, .055);
   transform: translateX(5px);
   outline: none;
 }
@@ -446,9 +416,7 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 .project-list-index {
   color: var(--accent);
   font-family: "JetBrains Mono", Consolas, monospace;
-  font-size: .8rem;
   font-weight: 700;
-  padding-top: .25rem;
 }
 
 .project-list-content {
@@ -458,7 +426,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 
 .project-list-content h3 {
   font-family: "Space Grotesk", "Sora", sans-serif;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
   line-height: 1.2;
 }
 
@@ -488,6 +455,7 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 
 .compact-certificates {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 14px;
 }
 
@@ -572,7 +540,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 .career-badge {
   flex: 0 0 auto;
   border: 1px solid rgba(125, 211, 252, 0.24);
-  background: rgba(15, 23, 42, 0.72);
   color: var(--accent-2);
   border-radius: 10px;
   padding: 10px 12px;
@@ -700,12 +667,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
   text-align: center;
 }
 
-.tech-logo-button:focus-visible {
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
-}
-
-.cards-grid { grid-template-columns: 1fr; }
-
 .item-card { padding: 14px; }
 .item-card {
   display: flex;
@@ -729,45 +690,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
   color: #dbeafe;
   font-size: 0.84rem;
   line-height: 1.48;
-}
-
-.project-preview {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 0;
-  border-radius: 10px;
-  border: 1px solid rgba(136, 155, 255, 0.28);
-  background-color: rgba(15, 23, 42, 0.96);
-  background-image: none;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding: 16px;
-}
-.project-preview.has-image { background: rgba(15, 23, 42, 0.98); }
-.project-preview img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.certificate-preview.has-image {
-  aspect-ratio: 16 / 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(11, 18, 32, 0.72);
-}
-.certificate-preview img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  object-position: center;
 }
 
 .certificate-card {
@@ -840,7 +762,7 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 .migration-card {
   width: min(520px, 100%);
   padding: clamp(26px, 6vw, 44px);
-  border: 1px solid rgba(125, 211, 252, 0.36);
+  border: 1px solid rgba(125, 211, 255, 0.36);
   border-radius: 24px;
   background: linear-gradient(145deg, rgba(15, 23, 42, 0.99), rgba(11, 18, 32, 0.99));
   box-shadow: 0 28px 80px rgba(3, 2, 10, 0.66);
@@ -931,14 +853,10 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 .modal-card.is-document {
   width: min(820px, 94vw);
   max-width: calc(100vw - 24px);
-  height: min(82vh, 760px);
-  height: min(82dvh, 760px);
   max-height: min(82vh, 760px);
 }
-.modal-card.is-document .modal-preview { aspect-ratio: auto; }
 .modal-card.is-document .modal-preview {
   height: min(34dvh, 300px);
-  min-height: 210px;
 }
 .modal-card.is-project {
   width: min(920px, 94vw);
@@ -975,7 +893,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 }
 .modal-body::-webkit-scrollbar { width: 10px; }
 .modal-body::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.35);
   border-radius: 999px;
   border: 2px solid rgba(15, 23, 42, 0.95);
 }
@@ -1029,7 +946,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 .modal-card.is-project .modal-body { align-content: start; }
 .modal-card.is-project .modal-preview {
   min-height: 0;
-  max-height: min(48dvh, 480px);
 }
 .modal-card.is-project .modal-preview-media {
   inset: 0;
@@ -1070,7 +986,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
   border-top: 0;
 }
 .project-evidence-list dt {
-  color: var(--accent-2);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -1197,13 +1112,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
   letter-spacing: 0.1em;
   line-height: 1.35;
   text-transform: uppercase;
-}
-.github-stat:focus-visible {
-  background: rgba(56, 189, 248, 0.08);
-  box-shadow: inset 0 -2px 0 var(--accent-2), 0 0 18px rgba(56, 189, 248, 0.12);
-}
-@media (hover: hover) and (pointer: fine) {
-  .github-stat:hover { background: rgba(56, 189, 248, 0.08); box-shadow: inset 0 -2px 0 var(--accent-2), 0 0 18px rgba(56, 189, 248, 0.12); }
 }
 
 .activity-strip {
@@ -1368,11 +1276,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
   border-radius: 12px;
   padding: 12px;
 }
-.modal-close:hover,
-.modal-close:focus-visible {
-  border-color: rgba(125, 211, 252, 0.72);
-  background: rgba(30, 41, 59, 0.94);
-}
 .modal-description {
   display: grid;
   gap: 14px;
@@ -1384,13 +1287,10 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 }
 #modal-meta { list-style: disc; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; margin: 0; }
 .modal-card.is-document .modal-description {
-  padding: 0 0 14px;
   border: 0;
-  border-bottom: 1px solid var(--line);
   border-radius: 0;
   background: transparent;
 }
-.modal-card.is-document .modal-description p { line-height: 1.65; }
 .modal-card.is-document #modal-meta {
   list-style: none;
   padding: 0;
@@ -1423,39 +1323,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 .site-footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
-  padding: 20px 0 24px;
-}
-
-.footer-inner {
-  display: grid;
-  grid-template-columns: 160px auto 160px;
-  width: fit-content;
-  max-width: 92vw;
-  align-items: center;
-  justify-content: center;
-  justify-items: center;
-  gap: clamp(24px, 5vw, 64px);
-}
-
-.footer-inner > a,
-.footer-inner > p {
-  color: var(--muted);
-  font-size: .9rem;
-}
-
-.footer-inner > a:hover,
-.footer-inner > a:focus-visible {
-  color: var(--accent-2);
-}
-
-.footer-inner { justify-content: center; }
-
-.footer-contact {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  min-width: 0;
 }
 
 .footer-contact a {
@@ -1475,8 +1342,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 @media (min-width: 700px) {
   .github-grid { grid-template-columns: 1fr; }
   .open-source-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .compact-certificates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tech-grid { grid-template-columns: 1fr; max-width: none; margin-inline: 0; }
 }
@@ -1487,9 +1352,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
   .nav-list { display: flex; width: auto; flex-direction: row; margin-left: auto; border: none; background: transparent; padding: 0; gap: 1px; }
   .nav-list a { padding: 9px 10px; }
   .language-switch { width: auto; }
-  .project-explorer { display: block; }
-  .project-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .open-source-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #open-source-list .open-source-more-card { grid-column: 3; grid-row: 1 / span 2; }
   .tech-grid { grid-template-columns: 1fr; max-width: none; }
@@ -1591,7 +1453,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
   .modal-card.is-document #modal-meta { grid-template-columns: 1fr; }
 
   .project-list,
-  .cards-grid,
   .compact-certificates,
   .item-card,
   .project-preview,
@@ -1601,12 +1462,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
     width: 100%;
     max-width: 100%;
     min-width: 0;
-  }
-
-  .project-list,
-  .cards-grid,
-  .compact-certificates {
-    grid-template-columns: 1fr;
   }
 
   .tech-group-card {
@@ -1634,10 +1489,11 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 /* Kompakte Kontakt-Fusszeile und undurchsichtige Detailansichten. */
 .site-footer {
   padding: clamp(42px, 6vw, 68px) 0 30px;
-  background: rgba(11, 18, 32, .72);
 }
 
 .footer-inner {
+  align-items: center;
+  justify-content: center;
   width: min(1120px, 92vw);
   max-width: 100%;
   display: grid;
@@ -1660,6 +1516,7 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 }
 
 .footer-contact {
+  min-width: 0;
   width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1690,7 +1547,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 }
 
 .footer-legal {
-  padding-top: 2px;
   color: var(--muted);
   font-size: .9rem;
 }
@@ -1728,57 +1584,28 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 .modal-card.is-document .modal-body {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(250px, .88fr);
-  grid-template-areas:
-    "preview description"
-    "preview meta";
   align-items: start;
-  gap: 20px 24px;
 }
 
 .modal-card.is-document .modal-preview {
-  grid-area: preview;
-  height: min(62dvh, 540px);
-  min-height: 300px;
   aspect-ratio: auto;
-  padding: 20px;
-  background: var(--bg-900);
-  border: 1px solid var(--line);
 }
 
 .modal-card.is-document .modal-preview-media {
-  inset: 20px;
   width: calc(100% - 40px);
   height: calc(100% - 40px);
   object-fit: contain;
 }
 
 .modal-card.is-document .modal-description {
-  grid-area: description;
   align-self: start;
-  padding: 4px 0 18px;
-  border-bottom: 1px solid var(--line);
 }
 
 .modal-card.is-document #modal-meta {
-  grid-area: meta;
   align-self: start;
 }
 
 @media (max-width: 720px) {
-  .modal-card.is-document .modal-body {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "preview"
-      "description"
-      "meta";
-    gap: 16px;
-  }
-
-  .modal-card.is-document .modal-preview {
-    height: min(46dvh, 360px);
-    min-height: 230px;
-  }
-
   .footer-contact {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -1838,7 +1665,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 @media (hover: hover) and (pointer: fine) {
   .open-source-more-link:hover { border-bottom-color: rgba(125, 211, 252, .72); color: #e0f2fe; text-shadow: 0 0 10px rgba(125, 211, 252, .36); }
 }
-.open-source-more-link:focus-visible { outline-color: rgba(125, 211, 252, .78); }
 .open-source-more-list li::before { color: rgba(125, 211, 252, .7); }
 
 /* Flache Einträge statt Karten in Karten: Open Source und Zertifikate bleiben ruhiger. */
@@ -1904,24 +1730,12 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
   color: var(--accent-2);
 }
 
-.compact-certificates .project-preview {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 0;
-}
-
-.compact-certificates .certificate-preview.has-image {
-  aspect-ratio: 16 / 10;
-  background: rgba(15, 23, 42, .42);
-}
 
 @media (max-width: 720px) {
   #open-source-list { grid-template-columns: 1fr; }
   #open-source-list .open-source-more-card { grid-column: auto; grid-row: auto; }
 
 
-  .project-list-item { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 20px 0; }
 
 
 }
@@ -2006,6 +1820,9 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 
 /* Letzte Detailkorrekturen fuer die Zertifikatsvorschauen und den Footer. */
 .compact-certificates .certificate-preview.has-image {
+  position: relative;
+  overflow: hidden;
+  justify-content: center;
   width: 100%;
   height: clamp(220px, 22vw, 300px);
   min-height: 220px;
@@ -2019,6 +1836,7 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 }
 
 .compact-certificates .certificate-preview.has-image img {
+  display: block;
   width: 100%;
   height: 100%;
   max-width: 100%;
@@ -2042,9 +1860,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 
 .modal-card.is-document .modal-body {
   grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr);
-  grid-template-areas:
-    "preview description"
-    "preview meta";
   gap: 18px 26px;
 }
 
@@ -2063,10 +1878,6 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
   height: calc(100% - 36px);
 }
 
-.modal-card.is-document .modal-description {
-  padding: 2px 0 16px;
-}
-
 .modal-card.is-document .modal-description p {
   font-size: .98rem;
   line-height: 1.6;
@@ -2080,19 +1891,11 @@ h2 { font-family: "Space Grotesk", "Sora", sans-serif; font-size: clamp(1.55rem,
 
   .modal-card.is-document .modal-body {
     grid-template-columns: 1fr;
-    grid-template-areas:
-      "preview"
-      "description"
-      "meta";
     gap: 16px;
   }
 
   .modal-card.is-document .modal-preview {
     height: min(46dvh, 360px);
     min-height: 230px;
-  }
-
-  .footer-legal {
-    width: 100%;
   }
 }

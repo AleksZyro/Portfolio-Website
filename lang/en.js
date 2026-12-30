@@ -10,7 +10,6 @@ portfolioLanguages.register("en", {
     "language": "Change language",
     "chooseLanguage": "Choose language",
     "currentWork": "Current projects",
-    "projectSpotlight": "Featured project",
     "projectList": "Project list",
     "certificateList": "Certificate list",
     "githubActivity": "GitHub activity",
@@ -20,7 +19,6 @@ portfolioLanguages.register("en", {
   },
   "nav": {
     "home": "About me",
-    "about": "About",
     "career": "Journey",
     "tech": "Tech Stack",
     "portfolio": "Projects",
@@ -31,72 +29,13 @@ portfolioLanguages.register("en", {
   "hero": {
     "kicker": "About me",
     "description": "I attend the IMS with a focus on application development and work on Python tools, web interfaces, APIs, tests, and data processing.",
-    "projectsKicker": "Selected projects",
-    "projectsTitle": "Easy to verify",
-    "projectPathlab": "Routing visualizer, tests, GitHub",
-    "projectSortlab": "Sorting algorithms, React/Vite",
-    "projectVsw": "Defensive checks, team project",
-    "projectBesp": "Local Python simulation",
     "ctaPortfolio": "View projects",
     "ctaContact": "Contact",
-    "ctaEmail": "Email",
-    "proofRepos": "public repositories",
-    "proofMerges": "open-source merges",
-    "proofStreak": "GitHub Daily Streak",
     "availability": "Looking for an internship position in Switzerland for 2027/2028.",
     "alias": "On GitHub and in projects, I use the developer name AleksZyro.",
-    "ctaGithub": "GitHub",
     "title": "Practical web and Python projects",
     "about": "Clear user interfaces, understandable code, teamwork, and honest project status are important to me.",
     "bridge": "I am especially interested in turning small tools into reliable applications: with clear structure, understandable interfaces, and well documented changes."
-  },
-  "focus": {
-    "kicker": "Current focus",
-    "title": "Work areas",
-    "subline": "A short overview of the areas where I currently work in practice.",
-    "web": {
-      "tab": "Web",
-      "title": "Web",
-      "text": "Web interfaces for learning projects, dashboards, and portfolio projects.",
-      "points": [
-        "HTML/CSS",
-        "JavaScript",
-        "React/Vite"
-      ],
-      "status": "Practice: PathLab, SortLab, VSW"
-    },
-    "backend": {
-      "tab": "Backend",
-      "title": "Backend",
-      "text": "Small APIs and local services with clear data logic.",
-      "points": [
-        "FastAPI",
-        "pytest",
-        "SQLite/JSON"
-      ],
-      "status": "Practice: VSW, local tools"
-    },
-    "cloud": {
-      "tab": "Tools",
-      "title": "Tools",
-      "text": "Project work with version control, simple workflows, and local setups.",
-      "points": [
-        "Git and GitHub",
-        "Docker basics"
-      ],
-      "status": "Practice: tests and builds"
-    },
-    "automation": {
-      "tab": "Automation",
-      "title": "Automation",
-      "text": "Scripts for local workflows, launches, and simple recurring tasks.",
-      "points": [
-        "PowerShell",
-        "CLI tools",
-        "local helpers"
-      ],
-      "status": "Practice: Windows tools"
-    }
   },
   "currentWork": {
     "kicker": "Current",
@@ -143,19 +82,16 @@ portfolioLanguages.register("en", {
       "hackathon": {
         "type": "Event",
         "title": "Baden hackt",
-        "period": "2026",
         "description": "Hackathon \"Baden hackt\" with a focus on teamwork, ideation, and fast technical implementation."
       },
       "fhnw": {
         "type": "Hackathon",
         "title": "FHNW Hackathon",
-        "period": "2026",
         "description": "Participation in the FHNW Hackathon 2026, focused on teamwork, ideation, and technical implementation."
       },
       "certificates": {
         "type": "Further education",
         "title": "CyberSecurity, OWASP and independent learning",
-        "period": "2025 - 2026",
         "description": "Further learning in CyberSecurity, OWASP, ethical hacking, local AI, and open-source models."
       },
       "ims": {
@@ -167,15 +103,9 @@ portfolioLanguages.register("en", {
       "school": {
         "type": "School",
         "title": "Bezirksschule Buchs AG",
-        "period": "2021 - 2024",
         "description": "This is where I built my academic foundation and further developed my interest in computer science, technology, and structured learning."
       }
     }
-  },
-  "stats": {
-    "projects": "Projects",
-    "certificates": "Certificates",
-    "years": "Years coding"
   },
   "tech": {
     "kicker": "Tech Stack",
@@ -185,72 +115,23 @@ portfolioLanguages.register("en", {
     "kicker": "Projects",
     "title": "Selected work",
     "subline": "Project explorer with stack, links, and short notes.",
-    "certificatesTitle": "Certificates",
-    "certificatesSubline": "PDF proof with preview and download.",
-    "detailKicker": "Project details",
-    "detailStatus": "Status",
-    "detailStack": "Stack",
-    "detailRole": "Role",
-    "detailLearning": "Learning",
-    "tabs": {
-      "projects": "Projects",
-      "certificates": "Certificates"
-    },
     "detailsButton": "Show details",
-    "empty": {
-      "projects": {
-        "title": "Projects: No content yet"
-      },
-      "certificates": {
-        "title": "Certificates: No content yet"
-      },
-      "description": "Data with real screenshots and descriptions will be added tomorrow.",
-      "previewButton": "Open detail preview",
-      "modalDescription": "The detail/zoom scaffold is active and ready for real data.",
-      "modalMeta": [
-        "Title",
-        "Short description",
-        "Image/screenshot",
-        "Technologies or proof",
-        "External link (optional)"
-      ]
-    },
-    "detailEmptyTitle": "Select a project",
-    "detailEmptyText": "Click a project card to show status, stack, role, and learning focus.",
     "moreProjectsTitle": "More projects",
     "moreProjectsSubline": "More projects that I have completed or am still developing.",
     "projectInformation": "Project information"
   },
-  "filters": {
-    "all": "All",
-    "visualization": "Visualization",
-    "inProgress": "In progress"
-  },
   "contact": {
     "kicker": "Contact",
     "title": "Contact & Legal",
-    "description": "For an internship position in Switzerland for 2027/2028, questions, or collaboration, I am reachable by email.",
-    "emailLabel": "Email",
-    "linkedinLabel": "LinkedIn",
-    "mailLabel": "",
-    "schoolMailLabel": ""
+    "description": "For an internship position in Switzerland for 2027/2028, questions, or collaboration, I am reachable by email."
   },
   "modal": {
-    "close": "Close",
-    "title": "Detail view",
-    "projectKicker": "Project details",
-    "certificateKicker": "Certificate",
-    "openImage": "Open preview in a new tab"
+    "title": "Detail view"
   },
   "portfolioDownloadButton": "Download PDF",
   "portfolioCourseButton": "Course on LinkedIn Learning",
   "footer": {
-    "rights": "All rights reserved.",
-    "legalLink": "Imprint and privacy",
-    "tagline": "IMS application development · Portfolio",
-    "imprintLink": "Imprint",
-    "privacyLink": "Privacy policy",
-    "cookieLink": "Cookies"
+    "legalLink": "Imprint and privacy"
   },
   "github": {
     "kicker": "GitHub",
@@ -268,24 +149,7 @@ portfolioLanguages.register("en", {
     "currentStreak": "days current streak",
     "longestStreak": "days longest completed streak",
     "mergedLabel": "Merged",
-    "completedLabel": "Completed",
     "streakPeriod": "(12 months)"
-  },
-  "legal": {
-    "kicker": "Legal",
-    "title": "Imprint, privacy and cookies",
-    "subline": "Short, transparent, and without tracking noise.",
-    "privacyTitle": "Privacy",
-    "privacyText": "No forms, no analytics, no advertising trackers. The host only processes technically necessary access data when the site is opened.",
-    "cookieTitle": "Cookies",
-    "cookieText": "No tracking cookies. Only the selected language is stored locally so the setting is kept.",
-    "externalTitle": "External content",
-    "externalText": "Project images, certificates and the GitHub graphic are loaded locally. External links only open when clicked.",
-    "imprintTitle": "Imprint",
-    "imprintText": "Private portfolio website by Aleksandar Nikolić. Contact is available by e-mail in the footer.",
-    "contactLink": "Contact me",
-    "unifiedTitle": "Imprint and legal information",
-    "unifiedText": "One shared explanation of the imprint, privacy, cookies and hosting."
   },
   "portfolioItems": {
     "projects": {

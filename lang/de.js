@@ -10,7 +10,6 @@ portfolioLanguages.register("de", {
     "language": "Sprache wechseln",
     "chooseLanguage": "Sprache auswählen",
     "currentWork": "Aktuelle Projekte",
-    "projectSpotlight": "Projekt im Fokus",
     "projectList": "Projektliste",
     "certificateList": "Zertifikatsliste",
     "githubActivity": "GitHub-Aktivität",
@@ -20,7 +19,6 @@ portfolioLanguages.register("de", {
   },
   "nav": {
     "home": "Über mich",
-    "about": "Über mich",
     "career": "Werdegang",
     "tech": "Tech-Stack",
     "portfolio": "Projekte",
@@ -31,72 +29,13 @@ portfolioLanguages.register("de", {
   "hero": {
     "kicker": "Über mich",
     "description": "Ich besuche die IMS mit Schwerpunkt Applikationsentwicklung und arbeite an Python-Tools, Weboberflächen, APIs, Tests und Datenverarbeitung.",
-    "projectsKicker": "Ausgewählte Projekte",
-    "projectsTitle": "Projekte",
-    "projectPathlab": "Routing-Visualizer, Tests, GitHub",
-    "projectSortlab": "Sortieralgorithmen, React/Vite",
-    "projectVsw": "Defensive Checks, Teamprojekt",
-    "projectBesp": "Lokale Python-Simulation",
     "ctaPortfolio": "Projekte ansehen",
     "ctaContact": "Kontakt",
-    "ctaEmail": "E-Mail",
-    "proofRepos": "öffentliche Repositories",
-    "proofMerges": "Open-Source-Merges",
-    "proofStreak": "GitHub Daily Streak",
     "availability": "Praktikumsstelle in der Schweiz für 2027/2028 gesucht.",
     "alias": "Auf GitHub und in Projekten verwende ich den Entwicklernamen AleksZyro.",
-    "ctaGithub": "GitHub",
     "title": "Praxisorientierte Web- und Python-Projekte",
     "about": "Mir sind klare Benutzeroberflächen, nachvollziehbarer Code, Teamfähigkeit und ehrliche Projektstände wichtig.",
     "bridge": "Besonders interessiert mich, wie aus kleinen Tools zuverlässige Anwendungen werden: mit klarer Struktur, verständlicher Bedienung und sauber dokumentierten Änderungen."
-  },
-  "focus": {
-    "kicker": "Aktuell",
-    "title": "Technische Praxis",
-    "subline": "Kurzer Überblick über die Bereiche, in denen ich aktuell praktisch arbeite.",
-    "web": {
-      "tab": "Web",
-      "title": "Web",
-      "text": "Weboberflächen für Lernprojekte, Dashboards und Portfolio-Projekte.",
-      "points": [
-        "HTML/CSS",
-        "JavaScript",
-        "React/Vite"
-      ],
-      "status": "Praxis: PathLab, SortLab, VSW"
-    },
-    "backend": {
-      "tab": "Backend",
-      "title": "Backend",
-      "text": "Kleine APIs und lokale Services mit klarer Datenlogik.",
-      "points": [
-        "FastAPI",
-        "pytest",
-        "SQLite/JSON"
-      ],
-      "status": "Praxis: VSW, lokale Tools"
-    },
-    "cloud": {
-      "tab": "Tools",
-      "title": "Tools",
-      "text": "Projektarbeit mit Versionskontrolle, einfachen Workflows und lokalen Setups.",
-      "points": [
-        "Git und GitHub",
-        "Docker-Grundlagen"
-      ],
-      "status": "Praxis: Tests und Builds"
-    },
-    "automation": {
-      "tab": "Automatisierung",
-      "title": "Automatisierung",
-      "text": "Skripte für lokale Abläufe, Starts und einfache wiederkehrende Aufgaben.",
-      "points": [
-        "PowerShell",
-        "CLI-Tools",
-        "lokale Helfer"
-      ],
-      "status": "Praxis: Windows-Tools"
-    }
   },
   "currentWork": {
     "kicker": "Aktuell",
@@ -143,19 +82,16 @@ portfolioLanguages.register("de", {
       "hackathon": {
         "type": "Event",
         "title": "Baden hackt",
-        "period": "2026",
         "description": "Hackathon \"Baden hackt\" mit Fokus auf Teamarbeit, Ideenfindung und schneller technischer Umsetzung."
       },
       "fhnw": {
         "type": "Hackathon",
         "title": "FHNW Hackathon",
-        "period": "2026",
         "description": "Teilnahme am FHNW Hackathon 2026 mit Fokus auf Teamarbeit, Ideenentwicklung und technischer Umsetzung."
       },
       "certificates": {
         "type": "Weiterbildung",
         "title": "CyberSecurity, OWASP und selbstständige Weiterbildung",
-        "period": "2025 - 2026",
         "description": "Weiterbildungen in den Bereichen CyberSecurity, OWASP, ethisches Hacking, lokale KI und Open-Source-Modelle."
       },
       "ims": {
@@ -167,15 +103,9 @@ portfolioLanguages.register("de", {
       "school": {
         "type": "Schule",
         "title": "Bezirksschule Buchs AG",
-        "period": "2021 - 2024",
         "description": "Hier habe ich meine schulische Grundlage aufgebaut und mein Interesse an Informatik, Technik und strukturiertem Lernen weiterentwickelt."
       }
     }
-  },
-  "stats": {
-    "projects": "Projekte",
-    "certificates": "Zertifikate",
-    "years": "Jahre Coding"
   },
   "tech": {
     "kicker": "Tech-Stack",
@@ -185,72 +115,23 @@ portfolioLanguages.register("de", {
     "kicker": "Projekte",
     "title": "Ausgewählte Arbeiten",
     "subline": "Projekt-Explorer mit Stack, Links und kurzen Hinweisen.",
-    "certificatesTitle": "Zertifikate",
-    "certificatesSubline": "Nachweise als PDF mit Vorschau und Download.",
-    "detailKicker": "Projektdetails",
-    "detailStatus": "Status",
-    "detailStack": "Stack",
-    "detailRole": "Rolle",
-    "detailLearning": "Lerneffekt",
-    "tabs": {
-      "projects": "Projekte",
-      "certificates": "Zertifikate"
-    },
     "detailsButton": "Details anzeigen",
-    "empty": {
-      "projects": {
-        "title": "Projekte: Noch keine Inhalte"
-      },
-      "certificates": {
-        "title": "Zertifikate: Noch keine Inhalte"
-      },
-      "description": "Die Daten werden morgen mit echten Screenshots und Beschreibungen befüllt.",
-      "previewButton": "Detailansicht-Vorschau öffnen",
-      "modalDescription": "Scaffold für Zoom/Detailansicht ist aktiv und bereit für reale Daten.",
-      "modalMeta": [
-        "Titel",
-        "Kurzbeschreibung",
-        "Bild/Screenshot",
-        "Technologien oder Nachweis",
-        "Externer Link (optional)"
-      ]
-    },
-    "detailEmptyTitle": "Projekt auswählen",
-    "detailEmptyText": "Klicke auf eine Projektkarte, um Status, Stack, Rolle und Lerneffekt anzuzeigen.",
     "moreProjectsTitle": "Weitere Projekte",
     "moreProjectsSubline": "Weitere Projekte, die ich fertiggestellt habe oder aktuell noch entwickle.",
     "projectInformation": "Projektinformationen"
   },
-  "filters": {
-    "all": "Alle",
-    "visualization": "Visualisierung",
-    "inProgress": "In Arbeit"
-  },
   "contact": {
     "kicker": "Kontakt",
     "title": "Kontakt & Rechtliches",
-    "description": "Für eine Praktikumsstelle 2027/2028 in der Schweiz, Rückfragen oder Zusammenarbeit bin ich per E-Mail erreichbar.",
-    "emailLabel": "E-Mail",
-    "linkedinLabel": "LinkedIn",
-    "mailLabel": "",
-    "schoolMailLabel": ""
+    "description": "Für eine Praktikumsstelle 2027/2028 in der Schweiz, Rückfragen oder Zusammenarbeit bin ich per E-Mail erreichbar."
   },
   "modal": {
-    "close": "Schliessen",
-    "title": "Detailansicht",
-    "projectKicker": "Projektdetails",
-    "certificateKicker": "Zertifikat",
-    "openImage": "Vorschau in neuem Tab öffnen"
+    "title": "Detailansicht"
   },
   "portfolioDownloadButton": "Download PDF",
   "portfolioCourseButton": "Kurs auf LinkedIn Learning",
   "footer": {
-    "rights": "Alle Rechte vorbehalten.",
-    "legalLink": "Impressum und Datenschutzerklärung",
-    "tagline": "IMS Applikationsentwicklung · Portfolio",
-    "imprintLink": "Impressum",
-    "privacyLink": "Datenschutzerklärung",
-    "cookieLink": "Cookies"
+    "legalLink": "Impressum und Datenschutzerklärung"
   },
   "github": {
     "kicker": "GitHub",
@@ -268,24 +149,7 @@ portfolioLanguages.register("de", {
     "currentStreak": "Tage aktuelle Serie",
     "longestStreak": "Tage längste beendete Serie",
     "mergedLabel": "Gemergt",
-    "completedLabel": "Abgeschlossen",
     "streakPeriod": "(12 Monate)"
-  },
-  "legal": {
-    "kicker": "Rechtliches",
-    "title": "Impressum, Datenschutz und Cookies",
-    "subline": "Kurz, transparent und ohne Tracking-Geschwurbel.",
-    "privacyTitle": "Datenschutz",
-    "privacyText": "Keine Formulare, keine Analytics, keine Werbetracker. Beim Aufruf verarbeitet der Hoster nur technisch notwendige Zugriffsdaten.",
-    "cookieTitle": "Cookies",
-    "cookieText": "Keine Tracking-Cookies. Nur die gewählte Sprache wird lokal gespeichert, damit die Einstellung erhalten bleibt.",
-    "externalTitle": "Externe Inhalte",
-    "externalText": "Projektbilder, Zertifikate und die GitHub-Grafik werden lokal geladen. Externe Links öffnen sich erst beim Anklicken.",
-    "imprintTitle": "Impressum",
-    "imprintText": "Private Portfolio-Seite von Aleksandar Nikolić. Kontakt erfolgt per E-Mail in der Fusszeile.",
-    "contactLink": "Kontakt aufnehmen",
-    "unifiedTitle": "Impressum und Rechtliches",
-    "unifiedText": "Eine gemeinsame Erklärung zu Impressum, Datenschutz, Cookies und Hosting."
   },
   "portfolioItems": {
     "projects": {

@@ -101,7 +101,9 @@ test("project and certificate dialogs start at the top and restore page scroll i
   await expect(page.locator("#detail-modal")).toBeVisible();
   await expect(page.locator("#modal-description")).toBeHidden();
   await expect(page.locator("#modal-project-evidence")).not.toBeEmpty();
+  await expect(page.locator("body")).toHaveCSS("position", "fixed");
   const content = page.locator(".modal-body");
+  await expect(content).toHaveCSS("overscroll-behavior", "contain");
   await content.evaluate((el) => { el.scrollTop = el.scrollHeight; });
   expect(await content.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
   await page.locator("#modal-close").click();
@@ -129,6 +131,39 @@ test("project and certificate dialogs start at the top and restore page scroll i
   );
   expect(dialogFits).toBe(true);
   expect(new URL(page.url()).pathname).toBe("/");
+});
+
+test("cards support keyboard activation and keep project links independent", async ({ page }) => {
+  const modal = page.locator("#detail-modal");
+  const project = page.locator(".project-list-item").first();
+  const projectLink = project.locator(".project-links a").first();
+  const projectHref = await projectLink.getAttribute("href");
+
+  await project.press("Enter");
+  await expect(modal).toBeVisible();
+  const dialogLink = modal.locator(".modal-project-link").first();
+  for (const link of [projectLink, dialogLink]) {
+    await expect(link).toHaveAttribute("href", projectHref);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  await page.keyboard.press("Escape");
+  await expect(project).toBeFocused();
+
+  await projectLink.evaluate((link) => {
+    link.addEventListener("click", (event) => event.preventDefault(), { once: true });
+  });
+  await projectLink.press("Enter");
+  await expect(modal).toBeHidden();
+
+  const certificate = page.locator(".certificate-card").last();
+  await certificate.press("Space");
+  await expect(modal).toBeVisible();
+  await expect(modal.locator("#modal-title")).toHaveText(
+    await certificate.locator("h3").textContent(),
+  );
+  await page.keyboard.press("Escape");
+  await expect(certificate).toBeFocused();
 });
 
 test("both hero buttons reach their destination on the first click with motion enabled", async ({ page }) => {

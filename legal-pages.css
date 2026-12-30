@@ -1,12 +1,3 @@
-:root {
-  --bg: #0b1220;
-  --surface: #0f172a;
-  --line: rgba(148, 163, 184, 0.22);
-  --text: #f8fafc;
-  --muted: #aab7c9;
-  --accent: #38bdf8;
-}
-
 * { box-sizing: border-box; }
 html {
   max-width: 100%;
@@ -17,7 +8,6 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--text);
-  background: linear-gradient(160deg, #0b1220 0%, #0f172a 56%, #101827 100%);
   font-family: "Sora", "Segoe UI", sans-serif;
   max-width: 100%;
   overflow-x: hidden;
@@ -30,7 +20,6 @@ body {
 .brand-cyrillic { color: var(--muted); font-size: 0.72rem; font-weight: 500; line-height: 1.15; }
 .brand span { overflow-wrap: anywhere; }
 .brand em { color: var(--accent); font-style: normal; }
-.brand small { color: var(--muted); font-size: 0.72rem; font-weight: 500; }
 .legal-language-switch { position: relative; }
 .language-select { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 10px; background: #0f172a; color: var(--text); padding: 8px 10px; font: inherit; font-weight: 700; cursor: pointer; }
 .language-chevron { color: var(--muted); font-size: 1.1rem; line-height: 1; }
@@ -81,8 +70,6 @@ h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 3.7rem); letter-spacing: -0.025em
   font-display: swap;
 }
 :root {
-  --bg: #101217;
-  --surface: #18202b;
   --line: #ffffff1c;
   --text: #edf0f5;
   --muted: #aab7c9;
